@@ -2,12 +2,14 @@
 using Microsoft.Extensions.DependencyInjection;
 using ShoppingSystemWeb.Data;
 using ShoppingSystemWeb.Models;
+using ShoppingSystemWeb.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ShoppingSystemWebContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("ShoppingSystemWebContext")));
 
 // Add services to the container.
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
